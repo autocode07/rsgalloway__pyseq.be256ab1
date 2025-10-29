@@ -1,0 +1,12 @@
+*.pyc
+*.swp
+*~
+.DS_Store
+dist
+build
+MANIFEST
+__pycache__
+tmp/
+venv/
+venv3/
+.vscode/
