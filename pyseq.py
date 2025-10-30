@@ -499,6 +499,7 @@ class Sequence(list):
         }
 
     def __str__(self):
+        """TODO: Implement this function"""
         return self.format(default_format)
 
     def __repr__(self):
