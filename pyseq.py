@@ -870,8 +870,6 @@ class Sequence(list):
             pad = min([i.pad for i in self])
             if pad is None:
                 return ""
-            if pad < 2:
-                return "%d"
             return "%%%02dd" % pad
         except IndexError:
             return ""
