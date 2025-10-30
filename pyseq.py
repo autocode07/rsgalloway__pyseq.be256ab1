@@ -265,15 +265,6 @@ class Item(str):
         """
         return self.frame >= other.frame
 
-    def __le__(self, other):
-        """
-        Checks if this Item is less than or equal to another Item.
-
-        :param other: Another Item instance.
-        :return: True if this Item is less than or equal to the other Item, False otherwise.
-        """
-        return self.frame <= other.frame
-
     def __hash__(self):
         """
         Returns the hash value of this Item.
@@ -342,17 +333,6 @@ class Item(str):
         :return: The numerical components.
         """
         return digits_re.findall(self.__filename)
-
-    @property
-    def number_matches(self):
-        """
-        Returns the numerical components of the Item as a list of regex match objects.
-
-        :return: The numerical components.
-        """
-        if not self.__number_matches:
-            self.__number_matches = list(digits_re.finditer(self.__filename))
-        return self.__number_matches
 
     @property
     def parts(self):
