@@ -399,7 +399,7 @@ class Item(str):
         :return: The os.stat object.
         """
         if self.__stat is None:
-            self.__stat = os.stat(self.__path)
+            pass
         return self.__stat
 
     def is_sibling(self, item):
