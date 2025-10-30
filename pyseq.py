@@ -505,7 +505,13 @@ class Sequence(list):
         return '<pyseq.Sequence "%s">' % str(self)
 
     def __getattr__(self, key):
-        return getattr(self[0], key)
+        """
+        Retrieves the value of the specified attribute.
+
+        :param key: The name of the attribute.
+        :return: The value of the attribute.
+        """
+        return getattr(self.item, key)
 
     def __contains__(self, item):
         super(Sequence, self).__contains__(Item(item))
