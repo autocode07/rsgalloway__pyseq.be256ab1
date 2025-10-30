@@ -1303,11 +1303,4 @@ def walk(source, level=-1, topdown=True, onerror=None, followlinks=False, hidden
 
         files = [os.path.join(root, f) for f in files]
 
-        if topdown is True:
-            parts = root.replace(source, "").split(os.sep)
-            while "" in parts:
-                parts.remove("")
-            if len(parts) == level - 1:
-                del dirs[:]
-
         yield root, dirs, get_sequences(files)
