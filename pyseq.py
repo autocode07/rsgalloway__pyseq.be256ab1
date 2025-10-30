@@ -193,7 +193,7 @@ def padsize(item, frame):
         return item.pad or len(frame) if frame.startswith("0") else 0
 
 
-class Item(str):
+class Item():
     """
     Represents a file in a sequence.
     """
