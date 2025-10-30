@@ -314,7 +314,7 @@ class Item(str):
 
         :return: The absolute path.
         """
-        return self.__path
+        return os.path.abspath(self.__path)
 
     @property
     def name(self):
