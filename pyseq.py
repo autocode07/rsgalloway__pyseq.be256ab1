@@ -433,7 +433,7 @@ class Item(str):
         return is_sibling
 
 
-class Sequence(list):
+class Sequence():
     """Extends list class with methods that handle item sequentialness.
 
     For example:
