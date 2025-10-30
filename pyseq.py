@@ -455,6 +455,9 @@ class Sequence(list):
     """
 
     def __init__(self, items):
+        self.__dirty = False
+        self.__missing = []
+        super(Sequence, self).__init__([Item(items.popleft())])
         """
         Create a new Sequence class object.
 
@@ -462,11 +465,6 @@ class Sequence(list):
 
         :return: pyseq.Sequence class instance.
         """
-        # otherwise Sequence consumes the list
-        items = deque(items[::])
-        super(Sequence, self).__init__([Item(items.popleft())])
-        self.__missing = []
-        self.__dirty = False
         self.__frames = None
 
         while items:
@@ -478,6 +476,8 @@ class Sequence(list):
             except KeyboardInterrupt:
                 log.info("Stopping.")
                 break
+        # otherwise Sequence consumes the list
+        items = deque(items[::])
 
     def __attrs__(self):
         """Replaces format directives with callables to get their values."""
